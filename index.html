@@ -930,6 +930,12 @@ const cargar = (ruta) => new Promise((ok) => {
   img.onerror = () => ok(null);
   img.src = ruta;
 });
+// Al entrar o recargar, la página siempre abre arriba (los enlaces a un producto se respetan)
+history.scrollRestoration = 'manual';
+if (/^#(equipos|reparaciones|calidad|nosotros|contacto)$/.test(location.hash)) {
+  history.replaceState(null, '', location.pathname + location.search);
+  addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }));
+}
 async function mostrar() {
   const n = location.hash.slice(1);
   const p = PRODUCTOS[n];
