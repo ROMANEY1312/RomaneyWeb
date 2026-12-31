@@ -150,6 +150,42 @@ main section.calidad h2{margin:0;font-size:1.15rem;line-height:1.25}
 }
 .mapa iframe{display:block;width:100%;height:340px;border:0}
 @media (max-width:700px){.mapa iframe{height:240px}}
+.portada .diag{background:#fff;color:#111;margin-left:12px;vertical-align:bottom}
+.portada .diag small{background:#e34234;color:#fff;font-size:.7rem;text-transform:uppercase;padding:2px 6px;margin-right:6px}
+@media (max-width:700px){.portada .diag{display:block;margin:10px 0 0}.portada .ancho{padding-block:18px}}
+.ficha.cad{background-color:#111;color:#eee;background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px),linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-attachment:local}
+.ficha.cad h2{color:#fff}
+.ficha.cad .volver{color:#fff}
+.ficha.cad .rotulo,.ficha.cad ol{font-family:ui-monospace,Consolas,Menlo,monospace}
+.ficha.cad .rotulo{color:#e34234;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;margin:18px 0 0}
+.ficha.cad ol{border:1px solid #e3423499;padding:12px 16px 12px 42px;line-height:2;background:#111c}
+.plano{display:block;width:100%;height:auto;margin:20px 0;fill:none;stroke-width:1.6}
+.plano .trazo{stroke:#fff}
+.plano .trazo [pathLength]{stroke-dasharray:1;animation:trazar 2.4s ease-out both}
+.plano .eje{stroke:#e34234;stroke-width:.8;stroke-dasharray:10 4 2 4}
+.plano .guia{stroke:#e34234;stroke-width:1}
+.plano .nodo{fill:#e34234}
+.plano .globo{stroke:#e34234;fill:#111}
+.plano text{fill:#fff;stroke:none;font:700 15px ui-monospace,monospace;text-anchor:middle}
+@keyframes trazar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.plano .trazo [pathLength]{animation:none}}
+.ficha.cad .volver{background:#111}
+@media (max-width:700px){.plano{stroke-width:2.6}.plano .globo{r:24px}.plano text{font-size:28px;transform:translateY(4px)}}
+@media (min-width:701px){.ficha.cad ol{columns:2;column-gap:40px}}
+.pestanas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px}
+.pestanas button,.paso{font:700 .9rem ui-monospace,Consolas,Menlo,monospace;color:#fff;background:#111;border:1px solid #e3423499;padding:10px 2px;cursor:pointer}
+.pestanas button[aria-pressed="true"]{background:#e34234;border-color:#e34234}
+.carrete{display:flex;align-items:center;gap:6px}
+.carrete .dibujo{flex:1;min-width:0;touch-action:pan-y pinch-zoom}
+.carrete .paso{width:38px;height:44px;flex:none;font-size:1.5rem;padding:0}
+@media (max-width:700px){
+.pestanas{gap:4px}.pestanas button{font-size:.78rem;min-height:44px}
+.carrete{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}
+.carrete .dibujo{grid-column:1/-1;grid-row:1;margin:0 -12px}
+.carrete .paso{grid-row:2;width:100%}
+.ficha.cad .plano{margin:14px 0 8px}
+nav a{padding-block:8px}
+}
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <!-- Al publicar: reemplazar https://romaney1312.github.io/RomaneyWeb/ por el link real de la página -->
@@ -165,7 +201,8 @@ main section.calidad h2{margin:0;font-size:1.15rem;line-height:1.25}
 <div class="portada">
 <div class="ancho"><h1>Fabricamos carretones, trailers, volcadoras y carrocerías</h1>
 <p class="datos">Más de 30 años · ISO 9001 · Troncos del Talar</p>
-<button type="button" class="boton" onclick="document.querySelector('.elegir').showModal()">Pedir presupuesto</button></div>
+<button type="button" class="boton" onclick="document.querySelector('.elegir').showModal()">Pedir presupuesto</button>
+<a class="boton diag" href="#diagnostico"><small>Nuevo</small> Diagnóstico de equipos</a></div>
 </div>
 <div class="corte"></div>
 <main>
@@ -197,7 +234,7 @@ main section.calidad h2{margin:0;font-size:1.15rem;line-height:1.25}
 </div></section>
 <section id="nosotros" class="ancho">
 <h2>Quiénes somos</h2>
-<p>Hace más de 30 años que fabricamos, modificamos y reparamos carretones, semirremolques, acoplados, volcadoras y trailers. La empresa, conducida por Pablo Roccella, fue creciendo con la incorporación de hijos y sobrinos, y hoy somos un equipo de cinco personas.</p>
+<p>Hace más de 30 años que fabricamos, modificamos y reparamos carretones, semirremolques, acoplados, volcadoras y trailers. La empresa, conducida por Pablo Roccella, fue creciendo con la incorporación de hijos y sobrinos, y hoy combina la experiencia de siempre con el impulso de una nueva generación.</p>
 <p>Romaney es la marca que llevan todos nuestros productos. Detrás está Roccar S.R.L., con certificación ISO 9001 en la fabricación de semirremolques y carretones.</p>
 <p>Tenemos experiencia en equipos de distintas capacidades de carga y adaptamos la producción a lo que cada trabajo necesita. Nuestra planta está en Alfonsina Storni 65, Troncos del Talar, partido de Tigre, Buenos Aires.</p>
 </section>
@@ -936,11 +973,74 @@ if (/^#(equipos|reparaciones|calidad|nosotros|contacto)$/.test(location.hash)) {
   history.replaceState(null, '', location.pathname + location.search);
   addEventListener('load', () => scrollTo({ top: 0, behavior: 'instant' }));
 }
+// PLANOS DEL DIAGNÓSTICO: puntos = [x, y del punto, x, y del número, texto]
+const rueda = (x, y = 205, r = 26) => `<circle pathLength="1" cx="${x}" cy="${y}" r="${r}"/><circle pathLength="1" cx="${x}" cy="${y}" r="9"/><path class="eje" d="M${x - r - 10} ${y}H${x + r + 10}M${x} ${y - r - 10}V${y + r + 4}"/>`;
+const linea = (d) => `<path pathLength="1" d="${d}"/>`;
+const CAMION = linea('M70 205V95H185L210 135V190H720') + linea('M85 108H172V145H85Z') + linea('M70 205H720V190') + rueda(130, 216, 29) + rueda(560, 216, 29) + rueda(628, 216, 29);
+const PLANOS = [
+  { nombre: 'Carretón', aviso: 'un carretón', trazo: '<path pathLength="1" d="M40 110H200L240 160H760V185H228L190 130H40Z"/><path pathLength="1" d="M70 130V150H130V130"/><path pathLength="1" d="M760 160L790 215H775L745 185"/><path pathLength="1" d="M300 185V225M285 225H315"/><circle pathLength="1" cx="560" cy="205" r="26"/><circle pathLength="1" cx="560" cy="205" r="9"/><path class="eje" d="M524 205H596M560 169V241"/><circle pathLength="1" cx="625" cy="205" r="26"/><circle pathLength="1" cx="625" cy="205" r="9"/><path class="eje" d="M589 205H661M625 169V241"/><circle pathLength="1" cx="690" cy="205" r="26"/><circle pathLength="1" cx="690" cy="205" r="9"/><path class="eje" d="M654 205H726M690 169V241"/>', puntos: [
+    [100,140,100,58,'Enganche y apoyos'], [400,172,400,90,'Chasis y soldaduras'], [480,160,480,58,'Piso, barandas y carrocería'],
+    [592,190,562,95,'Suspensión'], [625,205,630,50,'Ejes, cubos y neumáticos'], [775,200,765,110,'Rampas y sistema hidráulico'], [268,150,262,68,'Pintura y antióxido']] },
+  { nombre: 'Trailer', aviso: 'un trailer', trazo: linea('M220 150H690V190H220Z') + linea('M220 160L100 182V190H220') + linea('M220 150V105H690V150M315 105V150M410 105V150M505 105V150M600 105V150') + linea('M160 190V236M146 236H174') + linea('M690 190L755 240H730L690 208') + rueda(490, 214, 29) + rueda(558, 214, 29), puntos: [
+    [104,184,100,100,'Enganche'], [300,172,250,60,'Chasis y soldaduras'], [455,128,420,55,'Piso y barandas'],
+    [524,192,540,55,'Suspensión'], [558,214,645,62,'Ejes, cubos y neumáticos'], [728,224,755,120,'Rampas'], [650,150,715,85,'Pintura y antióxido']] },
+  { nombre: 'Volcadora', aviso: 'una volcadora', trazo: CAMION + linea('M690 185L262 112L278 45L708 118Z') + linea('M300 190L330 124M316 190L346 127') + linea('M230 193H292V228H230Z'), puntos: [
+    [470,115,430,32,'Caja y piso'], [699,150,755,80,'Compuerta trasera'], [318,160,235,55,'Cilindro telescópico'],
+    [262,212,345,228,'Bomba, toma y tanque'], [690,185,755,170,'Bisagras de vuelco'], [450,190,450,232,'Fijación al chasis'], [580,130,610,40,'Pintura y antióxido']] },
+  { nombre: 'Carrocería', aviso: 'una carrocería', trazo: CAMION + linea('M228 170H720V190H228Z') + linea('M228 170V80H720V170M228 110H720M228 140H720') + linea('M350 80V170M475 80V170M600 80V170'), puntos: [
+    [350,80,295,35,'Estructura y soldaduras'], [430,170,430,232,'Piso'], [600,110,580,35,'Barandas y puertas'],
+    [300,190,300,232,'Fijación al chasis'], [660,140,755,60,'Chapa y pintura']] },
+];
+let plano = 0;
+function armarPlanos() {
+  const pestanas = ficha.querySelector('.pestanas');
+  const dibujo = ficha.querySelector('.dibujo');
+  const pintar = (i) => {
+    plano = (i + PLANOS.length) % PLANOS.length;
+    const d = PLANOS[plano];
+    [...pestanas.children].forEach((b, k) => b.setAttribute('aria-pressed', k === plano));
+    dibujo.innerHTML = `<svg class="plano" viewBox="${matchMedia('(max-width:700px)').matches ? '32 10 764 248' : '0 0 800 270'}" role="img" aria-label="Plano de ${d.aviso} con los puntos a revisar"><g class="trazo">${d.trazo}</g>`
+      + d.puntos.map(([x, y, tx, ty], n) => `<path class="guia" d="M${x} ${y}L${tx} ${ty}"/><circle class="nodo" cx="${x}" cy="${y}" r="4"/><circle class="globo" cx="${tx}" cy="${ty}" r="14"/><text x="${tx}" y="${ty + 5}">${n + 1}</text>`).join('')
+      + '<path class="guia" d="M10 245H790"/></svg>';
+    ficha.querySelector('ol').innerHTML = d.puntos.map((q) => `<li>${q[4]}</li>`).join('');
+    ficha.querySelector('.consulta').href = 'https://wa.me/5491177804555?text=' + encodeURIComponent(`Hola, consulto por el diagnóstico de ${d.aviso}`);
+  };
+  PLANOS.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = d.nombre;
+    b.onclick = () => pintar(i);
+    pestanas.append(b);
+  });
+  ficha.querySelectorAll('.paso').forEach((b) => { b.onclick = () => pintar(plano + Number(b.dataset.paso)); });
+  let x = null;
+  dibujo.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; }, { passive: true });
+  dibujo.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x;
+    if (Math.abs(dx) > 40) pintar(plano + (dx < 0 ? 1 : -1));
+  });
+  pintar(0);
+}
 async function mostrar() {
   const n = location.hash.slice(1);
   const p = PRODUCTOS[n];
-  ficha.hidden = !p;
-  document.body.style.overflow = p ? 'hidden' : '';
+  const diag = n === 'diagnostico';
+  ficha.hidden = !p && !diag;
+  ficha.classList.toggle('cad', diag);
+  document.body.style.overflow = p || diag ? 'hidden' : '';
+  if (diag) {
+    ficha.innerHTML = `<div><a class="volver" href="#top">‹ Volver al inicio</a>
+      <p class="rotulo">Romaney · Servicio técnico</p>
+      <h2>Diagnóstico de equipos</h2>
+      <p>Revisamos tu equipo para detectar fallas y desgaste antes de que te dejen parado, y te indicamos qué conviene reparar o modificar.</p>
+      <div class="pestanas" role="group" aria-label="Elegí el equipo"></div>
+      <div class="carrete"><button type="button" class="paso" data-paso="-1" aria-label="Equipo anterior">‹</button><div class="dibujo"></div><button type="button" class="paso" data-paso="1" aria-label="Equipo siguiente">›</button></div>
+      <ol></ol>
+      <a class="boton consulta" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>`;
+    armarPlanos();
+    ficha.scrollTop = 0;
+    return;
+  }
   if (!p) return;
   const texto = encodeURIComponent(`Hola, consulto por ${p.nombre.toLowerCase()}`);
   ficha.innerHTML = `<div><a class="volver" href="#equipos">‹ Volver a los productos</a>
